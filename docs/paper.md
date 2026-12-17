@@ -90,9 +90,16 @@ sudo apt-get install -y libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 l
 `vibepaper build --is-pdf-available` reports whether the PDF toolchain is
 usable.
 
+Formatting: the `.docx` takes its styles from `paper/reference.docx`, which
+`paper/scripts/make_reference_docx.py` writes from vibepaper's default template:
+Times New Roman 12 pt, double-spaced, continuous line numbers (JMD wants revisions
+double-spaced with line numbers; it sets no body font). Change the constants in that
+script and re-run it rather than editing the `.docx` by hand. The PDF is for sharing
+drafts and keeps vibepaper's default (Times New Roman 12 pt, single-spaced).
+
 ## Wording that depends on facts
 
-The paper needs vibepaper 0.13 from PyPI (`vibepaper>=0.13,<0.14`, pinned in
+The paper needs vibepaper 0.14 from PyPI (`vibepaper>=0.14,<0.15`, pinned in
 `pyproject.toml` and CI). Every number in the paper is a
 `{{ namespace.field }}` fact, and so is every word that makes a claim about one.
 Direction, magnitude, approximation and a/an come from vibepaper word filters

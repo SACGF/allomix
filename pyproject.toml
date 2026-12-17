@@ -73,7 +73,7 @@ paper = [
     "snakemake>=8.0",
     # 0.13 for claims sidecars (paper/*.claims.toml) and FactsWriter/read_facts
     # (paper/scripts/facts_io.py); also in .github/workflows/tests.yml.
-    "vibepaper>=0.13,<0.14",  # bundles pandoc
+    "vibepaper>=0.14,<0.15",  # bundles pandoc
 ]
 
 [project.scripts]

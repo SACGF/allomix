@@ -9,10 +9,10 @@ Usage:
     python paper/scripts/generate_paper_facts.py
 """
 
-import csv
 from pathlib import Path
 
 from facts_io import write_fact_csv
+from vibepaper.facts import read_facts
 
 FACTS_DIR = Path("output/facts")
 
@@ -52,11 +52,7 @@ def main():
     # Empirical panel stats (measured on the internal data by
     # scripts/measure_panel_bias.py, committed as a one-row CSV) rewritten typed.
     empirical_src = Path("paper/empirical_results/panel_empirical.csv")
-    # Passed as raw strings, not through vibepaper's read_facts: for a one-row
-    # (horizontal) CSV that upcasts every integer to float (1732 -> 1732.0).
-    with open(empirical_src, newline="", encoding="utf-8") as fh:
-        (empirical,) = csv.DictReader(fh)
-    write_fact_csv(FACTS_DIR / "panel_empirical.csv", empirical)
+    write_fact_csv(FACTS_DIR / "panel_empirical.csv", read_facts(empirical_src))
     print(f"  Wrote {empirical_src} -> {FACTS_DIR / 'panel_empirical.csv'} (typed)")
 
     print("\nDone! Facts written to output/facts/")
